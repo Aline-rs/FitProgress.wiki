@@ -31,9 +31,37 @@ dotnet run
 
 ## Configurar banco de dados
 
-* Criar projeto no Supabase
-* Obter string de conexão do PostgreSQL
-* Configurar a connection string no projeto back-end
+### Configuração do Supabase
+
+O projeto utiliza o Supabase como banco de dados.
+
+Por segurança, a chave de acesso **não deve ser versionada no repositório**.  
+Cada pessoa do time deve configurar essa informação localmente no próprio ambiente.
+
+## Configurações utilizadas
+
+A aplicação lê as seguintes configurações:
+
+- `Supabase:Url`
+- `Supabase:Key`
+
+## appsettings.json
+
+O arquivo `appsettings.json` deve conter apenas a URL do projeto, sem a chave secreta:
+
+```json
+{
+  "Supabase": {
+    "Url": "https://seu-projeto.supabase.co"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
 
 ## Variáveis de ambiente
 
